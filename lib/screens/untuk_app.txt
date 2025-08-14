@@ -1,0 +1,88 @@
+@override
+  Widget build(BuildContext context) {
+    final List<Map<String, double>> markerPositions = [
+      {"left": 150, "top": 490}, //btn1
+      {"left": 210, "top": 490}, //btn2
+      {"left": 236, "top": 490}, //gtw1
+      {"left": 275, "top": 470}, //btn3
+      {"left": 295, "top": 410}, //btn4
+      {"left": 290, "top": 310}, //btn5
+      {"left": 270, "top": 249}, //btn6
+      {"left": 250, "top": 190}, //btn7
+      {"left": 188, "top": 190}, //btn8
+      {"left": 178, "top": 210}, //gtw2
+      {"left": 180, "top": 230}, //btn9
+      {"left": 156, "top": 307}, //btn10
+      {"left": 116, "top": 307}, //btn11
+      {"left": 255, "top": 372}, //btn12
+      {"left": 153, "top": 372}, //btn13
+      {"left": 94, "top": 372}, //btn14
+      {"left": 248, "top": 249}, //btn15
+      {"left": 240, "top": 285}, //btn16
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Panic Button Map'),
+            Text(
+              'Active: $_activeDevices | Last Update: ${DateFormat('HH:mm:ss').format(_lastUpdateTime)}',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: _resetAllDevices,
+            tooltip: 'Reset all panic buttons',
+          ),
+        ],
+      ),
+      drawer: LogComponent(
+        logEntries: _logEntries,
+        logService: _logService,
+        authService: _authService,
+      ),
+      body: Stack(
+        children: [
+          // Gambar peta
+          Positioned.fill(
+            child: Image.asset(
+              'image/sanur.png',
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          // 18 marker dari daftar posisi
+          ...markerPositions.asMap().entries.map((entry) {
+            int index = entry.key;
+            double left = entry.value["left"]!;
+            double top = entry.value["top"]!;
+
+            // Ambil device sesuai index (kalau mau sinkron sama _devices)
+            final device = _devices.values.elementAt(index % _devices.length);
+
+            return Positioned(
+              left: left,
+              top: top,
+              child: GestureDetector(
+                onTap: () => _showDeviceInfo(device),
+                child: Icon(
+                  Icons.change_circle,
+                  color: device.isActive
+                      ? Colors.red
+                      : (index == 2 || index == 9) // gtw1 & gtw2 ungu
+                          ? Colors.purple
+                          : Colors.green,
+                  size: 17,
+                ),
+              ),
+            );
+          }).toList(),
+        ],
+      ),
+    );
+  }

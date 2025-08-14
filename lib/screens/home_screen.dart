@@ -308,24 +308,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const double originalWidth = 2940;
-    const double originalHeight = 1360;
+    const double originalWidth = 535;
+    const double originalHeight = 1009;
 
     final List<Map<String, double>> markerPositions = [
-      {"left": 1380, "top": 830}, // btn1
-      {"left": 1490, "top": 815}, // btn2
-      {"left": 1530, "top": 820}, // gtw1
-      {"left": 1580, "top": 780}, // btn3
-      {"left": 1620, "top": 680}, // btn4
-      {"left": 1595, "top": 520}, // btn5
-      {"left": 1565, "top": 390}, // btn6
-      {"left": 1535, "top": 290}, // btn7
-      {"left": 1435, "top": 290}, // btn8
-      {"left": 1420, "top": 350}, // gtw2
-      {"left": 1420, "top": 400}, // btn9
-      {"left": 1390, "top": 517}, // btn10
-      {"left": 1299, "top": 517}, // btn11
-      {"left": 1535, "top": 612}, // btn12
+      {"left": 210, "top": 630}, // btn1
+      {"left": 315, "top": 620}, // btn2
+      {"left": 345, "top": 620}, // gtw1
+      {"left": 420, "top": 585}, // btn3
+      {"left": 445, "top": 485}, // btn4
+      {"left": 445, "top": 325}, // btn5
+      {"left": 410, "top": 225}, // btn6
+      {"left": 380, "top": 135}, // btn7
+      {"left": 270, "top": 135}, // btn8
+      {"left": 260, "top": 165}, // gtw2
+      {"left": 257, "top": 200}, // btn9
+      {"left": 277, "top": 270}, // btn10
+      {"left": 210, "top": 330}, // btn11
+      {"left": 1535, "top": 330}, // btn12
       {"left": 1375, "top": 612}, // btn13
       {"left": 1275, "top": 612}, // btn14
       {"left": 1525, "top": 390}, // btn15
@@ -371,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Positioned.fill(
                     child: Image.asset(
-                      'image/sanur.png',
+                      'image/sanur1.png',
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -405,21 +405,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
           ),
         ),
-      ),
-    );
-  }
-
-  void _shareLogFile() async {
-    final logFile = await _logService.exportLogToFile();
-    await Share.shareXFiles([XFile(logFile.path)],
-        text: 'Check out the panic button logs.');
-  }
-
-  void _downloadLogFile() async {
-    final filePath = await _logService.getLogFilePath();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Log file saved at: $filePath'),
       ),
     );
   }
